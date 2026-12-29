@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ResearchQuestion"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "null"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "question": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tokenLimit": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "task",
+            "question",
+            "tokenLimit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EvidenceContext"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "locator": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "observation": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "source",
+            "locator",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "IdeaCandidate"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "operator": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "idea": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "rival": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "operator",
+            "idea",
+            "rival"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Hypothesis"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "prediction": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "refuter": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "assumption": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "prediction",
+            "refuter",
+            "assumption"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ExperimentPlan"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "test": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "criterion": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "approvalRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "test",
+            "criterion",
+            "approvalRequired"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ExperimentResult"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "enum": [
+                "supported",
+                "refuted",
+                "inconclusive",
+                "failed"
+              ]
+            },
+            "measurement": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "limitation": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "executionRef": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "outcome",
+            "measurement",
+            "limitation",
+            "executionRef"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "PromotionProposal"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "claim": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "counterevidence": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "reviewOnly": {
+              "const": true
+            }
+          },
+          "required": [
+            "claim",
+            "counterevidence",
+            "reviewOnly"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "id",
+        "parent",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

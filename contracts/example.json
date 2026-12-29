@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "ResearchQuestion",
+    "version": "0.1.0",
+    "id": "demo-0",
+    "parent": null,
+    "payload": {
+      "task": "demo",
+      "question": "Does output copy the first bit?",
+      "tokenLimit": 64
+    }
+  },
+  {
+    "kind": "EvidenceContext",
+    "version": "0.1.0",
+    "id": "demo-1",
+    "parent": "a704f61b79d81dd702d73f40fb9df323ea73186d079bf833bd0cb6cf48daf7bb",
+    "payload": {
+      "source": "synthetic-table-v1",
+      "locator": "rows 00 and 11",
+      "observation": "00 gives 0 and 11 gives 1"
+    }
+  },
+  {
+    "kind": "IdeaCandidate",
+    "version": "0.1.0",
+    "id": "demo-2",
+    "parent": "abb9b6b4b14be5b6e0ff964cd4b1ed45c35c36b4133596bcde11cd3aed0b8164",
+    "payload": {
+      "operator": "abduction",
+      "idea": "Copy the first bit",
+      "rival": "OR of both bits"
+    }
+  },
+  {
+    "kind": "Hypothesis",
+    "version": "0.1.0",
+    "id": "demo-3",
+    "parent": "cb6c69cc9b05ae5897c34c567723906d278d9ddcd04da200a7a00766503a429f",
+    "payload": {
+      "prediction": "01 gives 0",
+      "refuter": "01 gives 1",
+      "assumption": "deterministic"
+    }
+  },
+  {
+    "kind": "ExperimentPlan",
+    "version": "0.1.0",
+    "id": "demo-4",
+    "parent": "5f0e3296cc382136ded6d032f227889d81aa42e25bde6e825bb91b8fe82315cb",
+    "payload": {
+      "test": "Inspect synthetic row 01",
+      "criterion": "Reject on mismatch",
+      "approvalRequired": true
+    }
+  },
+  {
+    "kind": "ExperimentResult",
+    "version": "0.1.0",
+    "id": "demo-5",
+    "parent": "29b0278aa7152d835d23e9657841da21e01cbd8bd46947cd0913fdfd71f5c87c",
+    "payload": {
+      "outcome": "refuted",
+      "measurement": "01 gives 1",
+      "limitation": "Other rules survive",
+      "executionRef": "synthetic-demo"
+    }
+  },
+  {
+    "kind": "PromotionProposal",
+    "version": "0.1.0",
+    "id": "demo-6",
+    "parent": "c1d8b407c259e9e6910287b762be1263949e61cb9a0bc1b3eafc83c722db3766",
+    "payload": {
+      "claim": "Copy fails on row 01",
+      "counterevidence": "Fits 00 and 11",
+      "reviewOnly": true
+    }
+  }
+]
