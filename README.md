@@ -66,3 +66,8 @@ First candidate experiment: a bounded, non-sensitive algorithmic or toy scientif
 This is a public research repository. Do not publish private knowledge stores, secrets, non-public project data, or copyrighted full-text corpora. Publish only authorized original artifacts, references and reproducible public/synthetic fixtures. A licensing proposal (Apache-2.0 code, CC BY 4.0 original documentation, CC0 eligible original data) is pending owner review; no license has yet been applied. Do not imply that third-party material is relicensed.
 
 Status: Phase 00 initiated. Literature mapping is an initial scoping pass; no benchmark run, implementation or integration is claimed.
+
+
+## Phase 00 review package · 2026-12-29
+
+Start with the [inventory and charter](docs/PROJECT_CHARTER.md) and [founding principles](docs/FOUNDING_PRINCIPLES.md). Review the [evidence map](docs/RESEARCH.md), [architecture decisions](docs/ARCHITECTURE.md), [contracts](docs/CONTRACTS.md) and [pilot protocol](docs/EVALUATION.md). P00-E remains open. Only the synthetic scoring and schema checks are executable.
